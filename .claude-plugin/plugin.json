@@ -6,8 +6,8 @@
     "name": "Alireza Banisharif",
     "url": "https://github.com/alirezabanisharif"
   },
-  "homepage": "https://github.com/alirezabanisharif/claude-pfd-generator",
-  "repository": "https://github.com/alirezabanisharif/claude-pfd-generator",
+  "homepage": "https://github.com/may3rd/AI-PFD-Generator",
+  "repository": "https://github.com/may3rd/AI-PFD-Generator",
   "license": "MIT",
   "keywords": ["pfd", "p&id", "process-engineering", "flowsheet", "stream-table", "visio"],
   "skills": "./skills/"

@@ -3168,7 +3168,7 @@ def export_vsdx(svg_path, vsdx_path=None, paper="A3"):
     core = ("<?xml version='1.0' encoding='utf-8'?><cp:coreProperties "
             "xmlns:cp='http://schemas.openxmlformats.org/package/2006/metadata/core-properties' "
             "xmlns:dc='http://purl.org/dc/elements/1.1/'>"
-            f"<dc:title>{title}</dc:title><dc:creator>Claude PFD Generator</dc:creator></cp:coreProperties>")
+            f"<dc:title>{title}</dc:title><dc:creator>AI PFD Generator</dc:creator></cp:coreProperties>")
     app = ("<?xml version='1.0' encoding='utf-8'?><Properties "
            "xmlns='http://schemas.openxmlformats.org/officeDocument/2006/extended-properties'>"
            "<Application>Microsoft Visio</Application><Template></Template></Properties>")

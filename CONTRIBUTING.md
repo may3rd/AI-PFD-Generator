@@ -1,4 +1,4 @@
-# Contributing to Claude PFD Generator
+# Contributing to AI PFD Generator
 
 Contributions should improve the accuracy, readability, or usability of generated PFDs.
 

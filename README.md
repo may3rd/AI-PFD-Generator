@@ -1,4 +1,4 @@
-# Claude PFD Generator
+# AI PFD Generator
 
 **Describe a process in plain English. Get a professional process flow diagram.**
 
@@ -52,7 +52,7 @@ Also included: a TEG gas dehydration unit ([PNG](skills/pfd-generator/examples/t
 
 ### Claude.ai or the Claude desktop app (no terminal)
 
-1. Download **`pfd-generator.zip`** from this repository's [Releases](https://github.com/alirezabanisharif/claude-pfd-generator/releases) page, or use **Code → Download ZIP** on this page. Both work. Leave it zipped.
+1. Download **`pfd-generator.zip`** from this repository's [Releases](https://github.com/may3rd/AI-PFD-Generator/releases) page, or use **Code → Download ZIP** on this page. Both work. Leave it zipped.
 2. In **Settings → Capabilities**, turn on **Code execution and file creation**.
 3. Open **Plugins** in the sidebar, select **Add → Upload a plugin**, drop in the ZIP and select **Upload**. *Pfd generator* then appears under **Your plugins**.
 
@@ -63,8 +63,8 @@ Copy `skills/pfd-generator` into `~/.claude/skills/` (or into `<project>/.claude
 Or install it as a plugin:
 
 ```text
-/plugin marketplace add alirezabanisharif/claude-pfd-generator
-/plugin install pfd-generator@claude-pfd-generator
+/plugin marketplace add may3rd/AI-PFD-Generator
+/plugin install pfd-generator@ai-pfd-generator
 ```
 
 ## Draw your first PFD
