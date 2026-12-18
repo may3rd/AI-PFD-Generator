@@ -417,12 +417,16 @@ class PFD:
     def flag(self, x, y, n, color=PROC):
         """Stream number in a diamond (Turton convention). Sits ON the line."""
         s = (11 if len(str(n)) < 3 else 13) * self.ts
+        start = len(self.o)
         self.add(f'<path d="M {x},{y-s} L {x+s},{y} L {x},{y+s} L {x-s},{y} Z" '
                  f'fill="#ffffff" stroke="{color}" stroke-width="1.3"/>')
         self._depth += 1                    # the number belongs to the flag
         self.txt(x, y + 3.3 * self.ts, n, size=9.5, weight="bold", anchor="middle",
                  fill=readable(color))
         self._depth -= 1
+        if self._depth == 0:
+            self.o[start:] = ['<g data-pfd-group="flag" data-pfd-kind="component">'] + \
+                             self.o[start:] + ['</g>']
         if self._depth == 0:
             self.flags.append({"x": x, "y": y, "n": n, "s": s})
 
@@ -1189,37 +1193,22 @@ class PFD:
     def logo(self, x, y, w, h, path=None, company=None):
         """Logo cell. path = the client's own logo (PNG, JPG or SVG); it is
         embedded as base64 so the SVG stays a single portable file and is
-        scaled to fit the cell without distortion. With no path, a clearly
-        fictional SAMPLE logo is drawn so the slot is visible; tell the user
-        to supply their own logo file."""
-        if path:
-            import base64
-            import mimetypes
-            mime = mimetypes.guess_type(path)[0] or "image/png"
-            with open(path, "rb") as f:
-                data = base64.b64encode(f.read()).decode("ascii")
-            pad = 8
-            self.add(f'<image x="{x+pad}" y="{y+pad}" width="{w-2*pad}" '
-                     f'height="{h-2*pad}" preserveAspectRatio="xMidYMid meet" '
-                     f'href="data:{mime};base64,{data}"/>')
-            if company:
-                self.txt(x + w / 2, y + h - 4, company, size=8, fill=SUB, anchor="middle")
+        scaled to fit the cell without distortion. With no path the cell is
+        left cleanly blank inside its border; ask the user to supply a logo
+        file rather than drawing a placeholder company name."""
+        if not path:
             return
-        # ---- sample placeholder logo (fictional company)
-        cx, cy = x + w / 2, y + h * 0.40
-        r = h * 0.24
-        self.add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{ACCENT}"/>')
-        # stylised column + flow arrow mark
-        self.add(f'<rect x="{cx-r*0.28}" y="{cy-r*0.62}" width="{r*0.56}" '
-                 f'height="{r*1.24}" rx="{r*0.28}" fill="#ffffff"/>')
-        self.add(f'<path d="M {cx-r*0.82},{cy+r*0.12} L {cx+r*0.55},{cy+r*0.12} '
-                 f'L {cx+r*0.55},{cy+r*0.34} L {cx+r*0.86},{cy} L {cx+r*0.55},{cy-r*0.34} '
-                 f'L {cx+r*0.55},{cy-r*0.12} L {cx-r*0.82},{cy-r*0.12} Z" '
-                 f'fill="#ffd166"/>')
-        self.txt(cx, y + h * 0.80, company or "ACME PROCESS", size=9, weight="bold",
-                 anchor="middle", fill=PROC, ls=0.6)
-        self.txt(cx, y + h * 0.93, "SAMPLE LOGO", size=9, anchor="middle",
-                 fill=RED, ls=0.8)
+        import base64
+        import mimetypes
+        mime = mimetypes.guess_type(path)[0] or "image/png"
+        with open(path, "rb") as f:
+            data = base64.b64encode(f.read()).decode("ascii")
+        pad = 8
+        self.add(f'<image x="{x+pad}" y="{y+pad}" width="{w-2*pad}" '
+                 f'height="{h-2*pad}" preserveAspectRatio="xMidYMid meet" '
+                 f'href="data:{mime};base64,{data}"/>')
+        if company:
+            self.txt(x + w / 2, y + h - 4, company, size=8, fill=SUB, anchor="middle")
 
     def title_block(self, title, dwg_no, rev="A", subtitle=None, date=None,
                     doc_type="Process flow diagram", created="pfd-generator (Claude)",
@@ -1232,9 +1221,9 @@ class PFD:
         (drawing no.), date of issue, sheet number; plus the optional revision
         index. A revision table (REV / DATE / DESCRIPTION / BY / CHK / APP) sits
         directly above it and the NOT FOR CONSTRUCTION stamp above that.
-        logo = path to the client's logo (PNG/JPG/SVG); None draws the SAMPLE
-        placeholder: ask the user for their logo. Never use a long dash in
-        any field.
+        logo = path to the client's logo (PNG/JPG/SVG); None leaves the logo
+        cell cleanly blank: ask the user for their logo. Never use a long dash
+        in any field.
         Footprint: w x 132 px block + 40 px revision table + 34 px stamp."""
         k = self.tst                         # compact: grows a quarter as fast as the labels
         w = w or 600 * k
@@ -2069,6 +2058,11 @@ def _register_footprints():
                             (rule(a, res) if kind == "eq" else rule(self, a, res)))
                 if mirror and kind == "eq":
                     res = self._mirror(start, box[0] + box[2], res)
+                # Emit a semantic SVG group per symbol/component. It is
+                # transparent for SVG/PDF/PNG rendering and lets export_vsdx
+                # build one Visio group shape around each item.
+                self.o[start:] = [f'<g data-pfd-group="{name}" data-pfd-kind="{kind}">'] + \
+                                 self.o[start:] + ['</g>']
                 label = name if kind == "furn" else f"{name} at ({box[0]:.0f}, {box[1]:.0f})"
                 self.obstacles.append({"box": box, "name": label, "kind": kind,
                                        "sym": name, "mounted": name in _MOUNTED})
@@ -2756,8 +2750,11 @@ def export_vsdx(svg_path, vsdx_path=None, paper="A3"):
     """Export an editable Microsoft Visio drawing (.vsdx).
     Every line, symbol outline and label becomes its own Visio shape on one
     page sized to `paper` (landscape), so it can be moved, recoloured and
-    edited in Visio. Gradients become their main flat colour; arrowheads
-    become Visio line ends. Pure Python: needs no renderer."""
+    edited in Visio. Related shapes for each equipment item, symbol or
+    component are wrapped in a Visio group shape (Type="Group" with child
+    Shapes and local coordinates) so each unit selects and moves as one.
+    Gradients become their main flat colour; arrowheads become Visio line
+    ends. Pure Python: needs no renderer."""
     import xml.etree.ElementTree as ET
     import zipfile
     from xml.sax.saxutils import escape
@@ -2810,44 +2807,122 @@ def export_vsdx(svg_path, vsdx_path=None, paper="A3"):
             v = "#" + "".join(c * 2 for c in v[1:])
         return v if v.startswith("#") else {"white": "#ffffff", "black": "#000000"}.get(v, "#000000")
 
-    shapes, sid = [], [0]
+    sid = [0]
     out_cells = lambda d: "".join(f"<Cell N='{n}' V='{v}'/>" for n, v in d.items())
 
-    def add_geom(el, subs, bbox):
-        """subs: list of [ ('move'|'line'|'arc'|'ellipse', ...) ] in px."""
+    # ---- affine transforms (SVG translate/scale/mirror/matrix/rotate) --------
+    def mat_apply(m, x, y):
+        a, b, c, d, e, f = m
+        return a * x + c * y + e, b * x + d * y + f
+
+    def mat_compose(inner, outer):
+        """Matrix that applies `inner` first and then `outer`."""
+        a1, b1, c1, d1, e1, f1 = inner
+        a2, b2, c2, d2, e2, f2 = outer
+        return (a2 * a1 + c2 * b1, b2 * a1 + d2 * b1,
+                a2 * c1 + c2 * d1, b2 * c1 + d2 * d1,
+                a2 * e1 + c2 * f1 + e2, b2 * e1 + d2 * f1 + f2)
+
+    def parse_transform(s, base):
+        cur = base
+        for mt in re.finditer(r"([a-zA-Z]+)\s*\(([^)]*)\)", s or ""):
+            fn = mt.group(1)
+            nums = [float(v) for v in re.findall(r"-?\d*\.?\d+(?:e-?\d+)?", mt.group(2))]
+            if not nums:
+                continue
+            if fn == "translate":
+                t = (1, 0, 0, 1, nums[0], nums[1] if len(nums) > 1 else 0.0)
+            elif fn == "scale":
+                sx = nums[0]
+                sy = nums[1] if len(nums) > 1 else sx
+                t = (sx, 0, 0, sy, 0, 0)
+            elif fn == "matrix" and len(nums) >= 6:
+                t = tuple(nums[:6])
+            elif fn == "rotate":
+                ang = math.radians(nums[0])
+                co, si = math.cos(ang), math.sin(ang)
+                t = (co, si, -si, co, 0, 0)
+                if len(nums) >= 3:
+                    cx0, cy0 = nums[1], nums[2]
+                    t = mat_compose((1, 0, 0, 1, -cx0, -cy0),
+                                    mat_compose(t, (1, 0, 0, 1, cx0, cy0)))
+            else:
+                continue
+            cur = mat_compose(t, cur)       # base outer, token inner
+        return cur
+
+    def transform_subs(subs, m):
+        a, b, c, d, e, f = m
+        if (abs(a - 1) < 1e-12 and abs(d - 1) < 1e-12 and
+                abs(b) < 1e-12 and abs(c) < 1e-12 and abs(e) < 1e-12 and abs(f) < 1e-12):
+            return subs
+        diag = abs(b) < 1e-9 and abs(c) < 1e-9
+        out = []
+        for sub in subs:
+            if len(sub) == 1 and sub[0][0] == "ellipse" and not diag:
+                cx, cy, rx, ry = sub[0][1]
+                pts = [mat_apply(m, cx + rx * math.cos(2 * math.pi * i / 48),
+                                 cy + ry * math.sin(2 * math.pi * i / 48))
+                       for i in range(48)]
+                out.append([("move", pts[0])] + [("line", q) for q in pts[1:]] +
+                           [("close", pts[0])])
+                continue
+            ns = []
+            for s in sub:
+                kd = s[0]
+                if kd in ("move", "line", "close"):
+                    ns.append((kd, mat_apply(m, s[1][0], s[1][1])))
+                elif kd == "arc":
+                    p0, rx, ry, rot, large, sweep, p1 = s[1]
+                    if diag:
+                        p0t, p1t = mat_apply(m, *p0), mat_apply(m, *p1)
+                        sw = sweep if (a * d) > 0 else 1 - sweep
+                        ns.append(("arc", (p0t, rx * abs(a), ry * abs(d),
+                                           rot, large, sw, p1t)))
+                    else:
+                        for q in _arc_poly(p0, rx, ry, rot, large, sweep, p1):
+                            ns.append(("line", mat_apply(m, *q)))
+                elif kd == "ellipse":
+                    cx, cy, rx, ry = s[1]
+                    tcx, tcy = mat_apply(m, cx, cy)
+                    ns.append(("ellipse", (tcx, tcy, rx * abs(a), ry * abs(d))))
+            out.append(ns)
+        return out
+
+    def make_geom_leaf(el, subs, bbox):
+        """Build a leaf shape node; subs are in sheet px, bbox is (x0,y0,x1,y1)."""
         x0, y0, x1, y1 = bbox
         wi, hi = max((x1 - x0) * k, 1e-4), max((y1 - y0) * k, 1e-4)
         lx = lambda x: (x - x0) * k
         ly = lambda y: (y1 - y) * k
         fill = colour(el.get("fill", "#000000" if el.tag == S + "text" else "none"))
         stroke = colour(el.get("stroke"))
-        cells = {"PinX": f"{X(x0) + wi/2:.4f}", "PinY": f"{Y(y1) + hi/2:.4f}",
-                 "Width": f"{wi:.4f}", "Height": f"{hi:.4f}",
+        fixed = {"Width": f"{wi:.4f}", "Height": f"{hi:.4f}",
                  "LocPinX": f"{wi/2:.4f}", "LocPinY": f"{hi/2:.4f}"}
         if stroke:
-            cells.update({"LineColor": stroke, "LinePattern": "1",
+            fixed.update({"LineColor": stroke, "LinePattern": "1",
                           "LineWeight": f"{_vnum(el.get('stroke-width'), 1) * k:.5f}"})
             if el.get("stroke-dasharray"):
-                cells["LinePattern"] = "2"
+                fixed["LinePattern"] = "2"
             if el.get("marker-end"):
-                cells.update({"EndArrow": "4", "EndArrowSize": "0"})
+                fixed.update({"EndArrow": "4", "EndArrowSize": "0"})
             if el.get("marker-start"):
-                cells.update({"BeginArrow": "4", "BeginArrowSize": "0"})
+                fixed.update({"BeginArrow": "4", "BeginArrowSize": "0"})
             cap = el.get("stroke-linecap")
             if cap == "round":
-                cells["LineCap"] = "0"
+                fixed["LineCap"] = "0"
         else:
-            cells["LinePattern"] = "0"
+            fixed["LinePattern"] = "0"
         if fill:
-            cells.update({"FillForegnd": fill, "FillPattern": "1"})
+            fixed.update({"FillForegnd": fill, "FillPattern": "1"})
             op = _vnum(el.get("fill-opacity", el.get("opacity", 1)), 1)
             if op < 1:
-                cells["FillForegndTrans"] = f"{1 - op:.2f}"
+                fixed["FillForegndTrans"] = f"{1 - op:.2f}"
         else:
-            cells["FillPattern"] = "0"
-        cells["ShdwPattern"] = "0"
+            fixed["FillPattern"] = "0"
+        fixed["ShdwPattern"] = "0"
         if el.get("rx") and el.tag == S + "rect":
-            cells["Rounding"] = f"{_vnum(el.get('rx')) * k:.4f}"
+            fixed["Rounding"] = f"{_vnum(el.get('rx')) * k:.4f}"
         geo = []
         for gi, sub in enumerate(subs):
             closed = any(s[0] == "close" for s in sub) or sub[0][0] == "ellipse"
@@ -2872,9 +2947,15 @@ def export_vsdx(svg_path, vsdx_path=None, paper="A3"):
             nofill = "0" if (fill and closed) else "1"
             geo.append(f"<Section N='Geometry' IX='{gi}'><Cell N='NoFill' V='{nofill}'/>"
                        f"<Cell N='NoLine' V='{'0' if stroke else '1'}'/>{''.join(rows)}</Section>")
-        sid[0] += 1
-        shapes.append(f"<Shape ID='{sid[0]}' Type='Shape' LineStyle='0' FillStyle='0' TextStyle='0'>"
-                      f"{out_cells(cells)}{''.join(geo)}</Shape>")
+        geo_xml = "".join(geo)
+        pinx, piny = X((x0 + x1) / 2), Y((y0 + y1) / 2)
+
+        def build(id_, offx, offy):
+            cells = {"PinX": f"{pinx - offx:.4f}", "PinY": f"{piny - offy:.4f}", **fixed}
+            return (f"<Shape ID='{id_}' Type='Shape' LineStyle='0' FillStyle='0' TextStyle='0'>"
+                    f"{out_cells(cells)}{geo_xml}</Shape>")
+        return {"type": "leaf", "bbox": (pinx - wi / 2, piny - hi / 2,
+                                         pinx + wi / 2, piny + hi / 2), "build": build}
 
     def bbox_of(subs, pad=0):
         pts = []
@@ -2892,11 +2973,69 @@ def export_vsdx(svg_path, vsdx_path=None, paper="A3"):
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
         return min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad
 
-    skipped_images = 0
-    for el in root.iter():
-        if id(el) in skip or el is root:
-            continue
+    skipped_images = [0]
+
+    def make_text_leaf(el, mat):
+        s = "".join(el.itertext()).strip()
+        if not s:
+            return None
+        tx, ty = mat_apply(mat, _vnum(el.get("x")), _vnum(el.get("y")))
+        tscale = math.sqrt(abs(mat[0] * mat[3] - mat[1] * mat[2])) or 1.0
+        fs = _vnum(el.get("font-size"), 11) * tscale
+        anchor = el.get("text-anchor", "start")
+        tw = (len(s) * fs * 0.72 + fs * 1.5 + len(s) * _vnum(el.get("letter-spacing"))) * k   # generous: Visio wraps text to the box
+        th = fs * 1.4 * k
+        locx = {"start": 0, "middle": tw / 2, "end": tw}.get(anchor, 0)
+        fw = el.get("font-weight", "normal")
+        style = (1 if fw in ("bold", "600", "700", "800") else 0) + \
+                (2 if el.get("font-style") == "italic" else 0)
+        col = colour(el.get("fill", "#000000")) or "#000000"
+        align = {"start": 0, "middle": 1, "end": 2}.get(anchor, 0)
+        pinx = X(tx)
+        piny = Y(ty) + fs * 0.32 * k
+        fixed = {"Width": f"{tw:.4f}", "Height": f"{th:.4f}",
+                 "LocPinX": f"{locx:.4f}", "LocPinY": f"{th/2:.4f}",
+                 "LinePattern": "0", "FillPattern": "0", "ShdwPattern": "0",
+                 "LeftMargin": "0", "RightMargin": "0", "TopMargin": "0", "BottomMargin": "0",
+                 "VerticalAlign": "1"}
+        tail = (f"<Section N='Character'><Row IX='0'><Cell N='Font' V='Arial'/>"
+                f"<Cell N='Color' V='{col}'/><Cell N='Style' V='{style}'/>"
+                f"<Cell N='Size' V='{fs * k:.4f}' U='PT'/></Row></Section>"
+                f"<Section N='Paragraph'><Row IX='0'><Cell N='HorzAlign' V='{align}'/></Row></Section>"
+                f"<Text>{escape(s)}</Text>")
+
+        def build(id_, offx, offy):
+            cells = {"PinX": f"{pinx - offx:.4f}", "PinY": f"{piny - offy:.4f}", **fixed}
+            return (f"<Shape ID='{id_}' Type='Shape' LineStyle='0' FillStyle='0' TextStyle='0'>"
+                    f"{out_cells(cells)}{tail}</Shape>")
+        return {"type": "leaf", "bbox": (pinx - locx, piny - th / 2,
+                                         pinx - locx + tw, piny + th / 2), "build": build}
+
+    def walk(el, mat, inside_group=False):
+        """Walk the SVG tree, returning shape/group nodes in paint order."""
+        if id(el) in skip:
+            return []
         tag = el.tag.replace(S, "")
+        if tag in ("svg", "g"):
+            m = parse_transform(el.get("transform"), mat)
+            is_group = tag == "g" and (el.get("data-pfd-group") is not None
+                                       or not inside_group)
+            child_inside = inside_group or is_group
+            children = []
+            for ch in el:
+                children.extend(walk(ch, m, child_inside))
+            if not children:
+                return []
+            if is_group:
+                bbox = (min(n["bbox"][0] for n in children),
+                        min(n["bbox"][1] for n in children),
+                        max(n["bbox"][2] for n in children),
+                        max(n["bbox"][3] for n in children))
+                return [{"type": "group", "bbox": bbox, "children": children}]
+            return children
+        if tag not in ("line", "rect", "circle", "ellipse", "path", "polygon",
+                       "polyline", "text", "image"):
+            return []
         g = lambda a, d=0.0: _vnum(el.get(a), d)
         subs = None
         if tag == "line":
@@ -2910,7 +3049,7 @@ def export_vsdx(svg_path, vsdx_path=None, paper="A3"):
                 x1, y1 = min(x + rw, cx1), min(y + rh, cy1)
                 x, y, rw, rh = x0, y0, max(0, x1 - x0), max(0, y1 - y0)
             if rw <= 0 or rh <= 0:
-                continue
+                return []
             subs = [[("move", (x, y)), ("line", (x + rw, y)), ("line", (x + rw, y + rh)),
                      ("line", (x, y + rh)), ("close", (x, y))]]
         elif tag in ("circle", "ellipse"):
@@ -2933,43 +3072,40 @@ def export_vsdx(svg_path, vsdx_path=None, paper="A3"):
                     cur.append(p)
             subs = [s for s in subs if len(s) > 1]
         elif tag == "text":
-            s = "".join(el.itertext()).strip()
-            if not s:
-                continue
-            fs = _vnum(el.get("font-size"), 11)
-            anchor = el.get("text-anchor", "start")
-            tw = (len(s) * fs * 0.72 + fs * 1.5 + len(s) * _vnum(el.get("letter-spacing"))) * k   # generous: Visio wraps text to the box
-            th = fs * 1.4 * k
-            locx = {"start": 0, "middle": tw / 2, "end": tw}.get(anchor, 0)
-            fw = el.get("font-weight", "normal")
-            style = (1 if fw in ("bold", "600", "700", "800") else 0) + \
-                    (2 if el.get("font-style") == "italic" else 0)
-            col = colour(el.get("fill", "#000000")) or "#000000"
-            sid[0] += 1
-            cells = {"PinX": f"{X(g('x')):.4f}", "PinY": f"{Y(g('y')) + fs*0.32*k:.4f}",
-                     "Width": f"{tw:.4f}", "Height": f"{th:.4f}",
-                     "LocPinX": f"{locx:.4f}", "LocPinY": f"{th/2:.4f}",
-                     "LinePattern": "0", "FillPattern": "0", "ShdwPattern": "0",
-                     "LeftMargin": "0", "RightMargin": "0", "TopMargin": "0", "BottomMargin": "0",
-                     "VerticalAlign": "1"}
-            align = {"start": 0, "middle": 1, "end": 2}.get(anchor, 0)
-            shapes.append(
-                f"<Shape ID='{sid[0]}' Type='Shape' LineStyle='0' FillStyle='0' TextStyle='0'>"
-                f"{out_cells(cells)}"
-                f"<Section N='Character'><Row IX='0'><Cell N='Font' V='Arial'/><Cell N='Color' V='{col}'/>"
-                f"<Cell N='Style' V='{style}'/><Cell N='Size' V='{fs * k:.4f}' U='PT'/></Row></Section>"
-                f"<Section N='Paragraph'><Row IX='0'><Cell N='HorzAlign' V='{align}'/></Row></Section>"
-                f"<Text>{escape(s)}</Text></Shape>")
-            continue
+            node = make_text_leaf(el, mat)
+            return [node] if node else []
         elif tag == "image":
-            skipped_images += 1
-            continue
-        if subs:
-            pad = 0
-            add_geom(el, subs, bbox_of(subs, pad))
+            skipped_images[0] += 1
+            return []
+        if not subs:
+            return []
+        subs = transform_subs(subs, mat)
+        if not subs:
+            return []
+        return [make_geom_leaf(el, subs, bbox_of(subs))]
 
+    def render_node(node, offx, offy):
+        if node["type"] == "leaf":
+            sid[0] += 1
+            return node["build"](sid[0], offx, offy)
+        gx0, gy0, gx1, gy1 = node["bbox"]
+        wg, hg = max(gx1 - gx0, 1e-4), max(gy1 - gy0, 1e-4)
+        pinx, piny = (gx0 + gx1) / 2, (gy0 + gy1) / 2
+        sid[0] += 1
+        gid = sid[0]
+        kids = "".join(render_node(ch, gx0, gy0) for ch in node["children"])
+        cells = {"PinX": f"{pinx - offx:.4f}", "PinY": f"{piny - offy:.4f}",
+                 "Width": f"{wg:.4f}", "Height": f"{hg:.4f}",
+                 "LocPinX": f"{wg/2:.4f}", "LocPinY": f"{hg/2:.4f}",
+                 "LinePattern": "0", "FillPattern": "0", "ShdwPattern": "0",
+                 "SelectMode": "1"}
+        return (f"<Shape ID='{gid}' Type='Group' LineStyle='0' FillStyle='0' TextStyle='0'>"
+                f"{out_cells(cells)}<Shapes>{kids}</Shapes></Shape>")
+
+    nodes = walk(root, (1, 0, 0, 1, 0, 0), False)
+    shapes_xml = "".join(render_node(n, 0.0, 0.0) for n in nodes)
     page = (f"<?xml version='1.0' encoding='utf-8'?><PageContents xmlns='{_VNS}' xmlns:r='{_RNS}' "
-            f"xml:space='preserve'><Shapes>{''.join(shapes)}</Shapes></PageContents>")
+            f"xml:space='preserve'><Shapes>{shapes_xml}</Shapes></PageContents>")
     title = escape(os.path.splitext(os.path.basename(svg_path))[0])
     pages = (f"<?xml version='1.0' encoding='utf-8'?><Pages xmlns='{_VNS}' xmlns:r='{_RNS}' xml:space='preserve'>"
              f"<Page ID='0' NameU='PFD' Name='PFD' ViewScale='-1' ViewCenterX='{pw/2:.3f}' ViewCenterY='{ph/2:.3f}'>"
@@ -3054,8 +3190,8 @@ def export_vsdx(svg_path, vsdx_path=None, paper="A3"):
         z.writestr("visio/pages/pages.xml", pages)
         z.writestr("visio/pages/_rels/pages.xml.rels", rels(rel("rId1", V + "page", "page1.xml")))
         z.writestr("visio/pages/page1.xml", page)
-    if skipped_images:
-        print(f"Visio: {skipped_images} embedded image(s) (logo) left out; insert it in Visio.")
+    if skipped_images[0]:
+        print(f"Visio: {skipped_images[0]} embedded image(s) (logo) left out; insert it in Visio.")
     return vsdx_path
 
 

@@ -31,12 +31,17 @@
 </defs>
 <rect width="1450" height="1430" fill="#ffffff"/>
 <rect x="16" y="16" width="1418" height="1398" fill="none" stroke="#404d60" stroke-width="1.8"/>
+<g data-pfd-group="sheet_title" data-pfd-kind="furn">
 <text x="40" y="58" font-size="26.9811320754717" font-weight="bold" fill="#1c2637" text-anchor="start">ETHANOL-WATER COLUMN C-101</text>
 <text x="40" y="86.33018867924528" font-size="14.839622641509434" font-weight="normal" fill="#606e84" text-anchor="start">Single column  |  No recycle, no reaction  |  Illustrative test case</text>
+</g>
+<g data-pfd-group="pump" data-pfd-kind="eq">
 <path d="M 184.7,502.95 L 215.3,502.95 L 209.35,490.2 L 190.65,490.2 Z" fill="#9ba4b0"/>
 <rect x="208" y="454" width="9" height="20.9" fill="url(#g_rot)" stroke="#404d60" stroke-width="1.5"/>
 <circle cx="200" cy="480" r="17" fill="url(#gr_rot)" stroke="#404d60" stroke-width="1.5"/>
 <circle cx="200" cy="480" r="4.760000000000001" fill="none" stroke="#404d60" stroke-width="1.1"/>
+</g>
+<g data-pfd-group="column" data-pfd-kind="eq">
 <path d="M 420,282.5 A 45.0 22.5 0 0 1 510,282.5 L 510,677.5 A 45.0 22.5 0 0 1 420,677.5 Z" fill="url(#g_column)" stroke="#404d60" stroke-width="1.5"/>
 <line x1="420" y1="282.5" x2="510" y2="282.5" stroke="#404d60" stroke-width="0.7" stroke-opacity="0.5"/>
 <line x1="420" y1="677.5" x2="510" y2="677.5" stroke="#404d60" stroke-width="0.7" stroke-opacity="0.5"/>
@@ -59,17 +64,25 @@
 <line x1="420" y1="622.7" x2="484.8" y2="622.7" stroke="#404d60" stroke-width="0.9"/>
 <line x1="445.2" y1="643.1" x2="510" y2="643.1" stroke="#404d60" stroke-width="0.9"/>
 <line x1="420" y1="663.5" x2="484.8" y2="663.5" stroke="#404d60" stroke-width="0.9"/>
+</g>
+<g data-pfd-group="hx" data-pfd-kind="eq">
 <circle cx="640" cy="150" r="22" fill="url(#gr_hx)" stroke="#404d60" stroke-width="1.5"/>
 <path d="M 618,150 L 626.36,150 L 633.18,139.77 L 640,160.23 L 646.82,139.77 L 653.64,150 L 662,150" fill="none" stroke="#404d60" stroke-width="1.1" stroke-linejoin="round"/>
+</g>
+<g data-pfd-group="drum_h" data-pfd-kind="eq">
 <path d="M 777.5,115 L 882.5,115 A 17.5 35.0 0 0 1 882.5,185 L 777.5,185 A 17.5 35.0 0 0 1 777.5,115 Z" fill="url(#gh_vessel)" stroke="#404d60" stroke-width="1.5"/>
 <clipPath id="drumclip1"><path d="M 777.5,115 L 882.5,115 A 17.5 35.0 0 0 1 882.5,185 L 777.5,185 A 17.5 35.0 0 0 1 777.5,115 Z"/></clipPath>
 <rect x="760" y="157" width="140" height="28" fill="#b7d7fe" fill-opacity="0.8" clip-path="url(#drumclip1)"/>
 <line x1="763" y1="157" x2="897" y2="157" stroke="#2349ac" stroke-width="1" stroke-dasharray="5,3" clip-path="url(#drumclip1)"/>
 <path d="M 777.5,115 L 882.5,115 A 17.5 35.0 0 0 1 882.5,185 L 777.5,185 A 17.5 35.0 0 0 1 777.5,115 Z" fill="none" stroke="#404d60" stroke-width="1.5"/>
+</g>
+<g data-pfd-group="pump" data-pfd-kind="eq">
 <path d="M 704.7,382.95 L 735.3,382.95 L 729.35,370.2 L 710.65,370.2 Z" fill="#9ba4b0"/>
 <rect x="703" y="334" width="9" height="20.9" fill="url(#g_rot)" stroke="#404d60" stroke-width="1.5"/>
 <circle cx="720" cy="360" r="17" fill="url(#gr_rot)" stroke="#404d60" stroke-width="1.5"/>
 <circle cx="720" cy="360" r="4.760000000000001" fill="none" stroke="#404d60" stroke-width="1.1"/>
+</g>
+<g data-pfd-group="kettle" data-pfd-kind="eq">
 <clipPath id="kclip2"><path d="M 606,772.0 L 645.0,772.0 L 667.5,760.0 L 736.5,760.0 A 13.5 30.0 0 0 1 736.5,820.0 L 667.5,820.0 L 645.0,808.0 L 606,808.0 A 6 18.0 0 0 1 606,772.0 Z"/></clipPath>
 <path d="M 606,772.0 L 645.0,772.0 L 667.5,760.0 L 736.5,760.0 A 13.5 30.0 0 0 1 736.5,820.0 L 667.5,820.0 L 645.0,808.0 L 606,808.0 A 6 18.0 0 0 1 606,772.0 Z" fill="url(#gh_hx)" stroke="#404d60" stroke-width="1.5"/>
 <rect x="645.0" y="782.5" width="150" height="60" fill="#b7d7fe" fill-opacity="0.8" clip-path="url(#kclip2)"/>
@@ -78,10 +91,13 @@
 <line x1="610" y1="798.1" x2="708.0" y2="798.1" stroke="#404d60" stroke-width="1"/>
 <path d="M 708.0,781.9 A 8.1 8.1 0 0 1 708.0,798.1" fill="none" stroke="#404d60" stroke-width="1"/>
 <path d="M 606,772.0 L 645.0,772.0 L 667.5,760.0 L 736.5,760.0 A 13.5 30.0 0 0 1 736.5,820.0 L 667.5,820.0 L 645.0,808.0 L 606,808.0 A 6 18.0 0 0 1 606,772.0 Z" fill="none" stroke="#404d60" stroke-width="1.5"/>
+</g>
+<g data-pfd-group="pump" data-pfd-kind="eq">
 <path d="M 884.7,882.95 L 915.3,882.95 L 909.35,870.2 L 890.65,870.2 Z" fill="#9ba4b0"/>
 <rect x="908" y="834" width="9" height="20.9" fill="url(#g_rot)" stroke="#404d60" stroke-width="1.5"/>
 <circle cx="900" cy="860" r="17" fill="url(#gr_rot)" stroke="#404d60" stroke-width="1.5"/>
 <circle cx="900" cy="860" r="4.760000000000001" fill="none" stroke="#404d60" stroke-width="1.1"/>
+</g>
 <text x="1414" y="371.39622641509436" font-size="14.839622641509434" font-weight="600" fill="#1c2637" text-anchor="end">Distillate</text>
 <text x="1414" y="390.2830188679245" font-size="12.816037735849058" font-weight="normal" fill="#606e84" text-anchor="end">90 wt% ethanol</text>
 <text x="1414" y="771.3962264150944" font-size="14.839622641509434" font-weight="600" fill="#1c2637" text-anchor="end">Bottoms</text>
@@ -112,22 +128,38 @@
 <path d="M 600.00,798.00 L 546.30,798.00" fill="none" stroke="#bf3c0e" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#abf3c0e9)"/>
 <text x="536" y="786.0" font-size="13.49056603773585" font-weight="bold" fill="#bf3c0e" text-anchor="end" font-style="italic">lps</text>
 <text x="536" y="808.0" font-size="13.49056603773585" font-weight="bold" fill="#bf3c0e" text-anchor="end" font-style="italic">cond</text>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 111.5,465.16037735849056 L 126.33962264150944,480.0 L 111.5,494.83962264150944 L 96.66037735849056,480.0 Z" fill="#ffffff" stroke="#2f436d" stroke-width="1.3"/>
 <text x="111.5" y="484.45188679245285" font-size="12.816037735849058" font-weight="bold" fill="#2f436d" text-anchor="middle">1</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 316.2,415.16037735849056 L 331.0396226415094,430.0 L 316.2,444.83962264150944 L 301.36037735849055,430.0 Z" fill="#ffffff" stroke="#2f436d" stroke-width="1.3"/>
 <text x="316.2" y="434.45188679245285" font-size="12.816037735849058" font-weight="bold" fill="#2f436d" text-anchor="middle">2</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 541.5,135.16037735849056 L 556.3396226415094,150.0 L 541.5,164.83962264150944 L 526.6603773584906,150.0 Z" fill="#ffffff" stroke="#2a8a3e" stroke-width="1.3"/>
 <text x="541.5" y="154.45188679245283" font-size="12.816037735849058" font-weight="bold" fill="#2a8a3e" text-anchor="middle">3</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 711.0,135.16037735849056 L 725.8396226415094,150.0 L 711.0,164.83962264150944 L 696.1603773584906,150.0 Z" fill="#ffffff" stroke="#2349ac" stroke-width="1.3"/>
 <text x="711.0" y="154.45188679245283" font-size="12.816037735849058" font-weight="bold" fill="#2349ac" text-anchor="middle">4</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 608.8,285.16037735849056 L 623.6396226415094,300.0 L 608.8,314.83962264150944 L 593.9603773584905,300.0 Z" fill="#ffffff" stroke="#2349ac" stroke-width="1.3"/>
 <text x="608.8" y="304.45188679245285" font-size="12.816037735849058" font-weight="bold" fill="#2349ac" text-anchor="middle">5</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 1141.0,385.16037735849056 L 1155.8396226415093,400.0 L 1141.0,414.83962264150944 L 1126.1603773584907,400.0 Z" fill="#ffffff" stroke="#2f436d" stroke-width="1.3"/>
 <text x="1141.0" y="404.45188679245285" font-size="12.816037735849058" font-weight="bold" fill="#2f436d" text-anchor="middle">6</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 573.8,821.1603773584906 L 588.6396226415094,836.0 L 573.8,850.8396226415094 L 558.9603773584905,836.0 Z" fill="#ffffff" stroke="#2349ac" stroke-width="1.3"/>
 <text x="573.8" y="840.4518867924528" font-size="12.816037735849058" font-weight="bold" fill="#2349ac" text-anchor="middle">7</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 1161.2,785.1603773584906 L 1176.0396226415094,800.0 L 1161.2,814.8396226415094 L 1146.3603773584907,800.0 Z" fill="#ffffff" stroke="#2349ac" stroke-width="1.3"/>
 <text x="1161.2" y="804.4518867924528" font-size="12.816037735849058" font-weight="bold" fill="#2349ac" text-anchor="middle">8</text>
+</g>
 <text x="200.0" y="527.2330188679246" font-size="15.514150943396228" font-weight="600" fill="#1c2637" text-anchor="middle">P-101</text>
 <text x="200.0" y="546.1198113207547" font-size="12.816037735849058" font-weight="normal" fill="#606e84" text-anchor="middle">Feed pump</text>
 <text x="410.0" y="465.16037735849056" font-size="15.514150943396228" font-weight="600" fill="#1c2637" text-anchor="end">C-101</text>
@@ -145,6 +177,7 @@
 <text x="760.0" y="811.5849056603773" font-size="12.141509433962264" font-weight="600" fill="#b91c1c" text-anchor="start">2.28 MW</text>
 <text x="900.0" y="907.2330188679246" font-size="15.514150943396228" font-weight="600" fill="#1c2637" text-anchor="middle">P-103</text>
 <text x="900.0" y="926.1198113207547" font-size="12.816037735849058" font-weight="normal" fill="#606e84" text-anchor="middle">Bottoms pump</text>
+<g data-pfd-group="stream_table" data-pfd-kind="furn">
 <text x="42" y="987.4954716981133" font-size="12.919811320754718" font-weight="600" fill="#1c2637" text-anchor="start">Stream</text>
 <text x="290.7930424528302" y="987.4954716981133" font-size="12.919811320754718" font-weight="bold" fill="#107865" text-anchor="middle">1</text>
 <text x="440.0206367924528" y="987.4954716981133" font-size="12.919811320754718" font-weight="bold" fill="#107865" text-anchor="middle">2</text>
@@ -216,10 +249,14 @@
 <line x1="40" y1="969.9245283018869" x2="1410" y2="969.9245283018869" stroke="#1c2637" stroke-width="1.2"/>
 <line x1="40" y1="995.7641509433963" x2="1410" y2="995.7641509433963" stroke="#1c2637" stroke-width="0.8"/>
 <line x1="40" y1="1150.801886792453" x2="1410" y2="1150.801886792453" stroke="#1c2637" stroke-width="1.2"/>
+</g>
+<g data-pfd-group="notes" data-pfd-kind="furn">
 <text x="40" y="1199.367924528302" font-size="12.33254716981132" font-weight="bold" fill="#1c2637" text-anchor="start" letter-spacing="0.3">DESIGN BASIS &amp; NOTES</text>
 <text x="40.0" y="1218.1603773584907" font-size="11.158018867924529" font-weight="normal" fill="#606e84" text-anchor="start">1. Feed 10 t/h, 20 wt% ethanol; distillate 90 wt%; bottoms 0.1 wt%; reflux ratio 2.5.</text>
 <text x="40.0" y="1234.0165094339623" font-size="11.158018867924529" font-weight="normal" fill="#606e84" text-anchor="start">2. Illustrative balance, not a simulation (azeotrope ignored).</text>
 <text x="40.0" y="1249.872641509434" font-size="11.158018867924529" font-weight="normal" fill="#606e84" text-anchor="start">3. Valves, instruments and spare pumps not shown.</text>
+</g>
+<g data-pfd-group="legend" data-pfd-kind="furn">
 <line x1="40" y1="1351.811320754717" x2="64" y2="1351.811320754717" stroke="#2349ac" stroke-width="2.0" marker-end="url(#a2349ac12)"/>
 <text x="78" y="1356.0396226415094" font-size="12.33254716981132" font-weight="normal" fill="#606e84" text-anchor="start">Process</text>
 <line x1="156.01804245283017" y1="1351.811320754717" x2="180.01804245283017" y2="1351.811320754717" stroke="#2a8a3e" stroke-width="2.0" marker-end="url(#a2a8a3e12)"/>
@@ -233,6 +270,8 @@
 <path d="M 210.71544811320757,1369.4292452830189 L 221.2862028301887,1380.0 L 210.71544811320757,1390.5707547169811 L 200.14469339622644,1380.0 Z" fill="#fff" stroke="#2349ac" stroke-width="1.1"/>
 <text x="210.71544811320757" y="1383.8759433962264" font-size="10.570754716981131" font-weight="bold" fill="#1c2637" text-anchor="middle">n</text>
 <text x="234.71544811320757" y="1384.2283018867925" font-size="12.33254716981132" font-weight="normal" fill="#606e84" text-anchor="start">Stream no.</text>
+</g>
+<g data-pfd-group="title_block" data-pfd-kind="furn">
 <rect x="757.6415094339623" y="1202.9905660377358" width="652.3584905660377" height="43.490566037735846" fill="#ffffff" stroke="#1c2637" stroke-width="1"/>
 <line x1="757.6415094339623" y1="1224.7358490566037" x2="1410.0" y2="1224.7358490566037" stroke="#cbd5e1" stroke-width="0.8"/>
 <text x="764.1650943396227" y="1239.4139150943395" font-size="10.872641509433961" font-weight="normal" fill="#1c2637" text-anchor="start">A</text>
@@ -256,11 +295,6 @@
 <text x="1306.7099056603774" y="1186.6816037735848" font-size="11.41627358490566" font-weight="600" fill="#b91c1c" text-anchor="middle" letter-spacing="0.5">NOT FOR CONSTRUCTION</text>
 <rect x="757.6415094339623" y="1246.4811320754716" width="652.3584905660377" height="143.5188679245283" fill="#ffffff" stroke="#1c2637" stroke-width="1"/>
 <line x1="898.9858490566038" y1="1246.4811320754716" x2="898.9858490566038" y2="1390.0" stroke="#cbd5e1" stroke-width="0.8"/>
-<circle cx="828.313679245283" cy="1303.888679245283" r="34.44452830188679" fill="#107865"/>
-<rect x="818.6692113207547" y="1282.5330716981132" width="19.288935849056603" height="42.71121509433962" rx="9.644467924528302" fill="#ffffff"/>
-<path d="M 800.0691660377358,1308.0220226415092 L 847.2581698113207,1308.0220226415092 L 847.2581698113207,1315.5998188679243 L 857.9359735849056,1303.888679245283 L 847.2581698113207,1292.1775396226415 L 847.2581698113207,1299.7553358490566 L 800.0691660377358,1299.7553358490566 Z" fill="#ffd166"/>
-<text x="828.313679245283" y="1361.2962264150942" font-size="9.785377358490566" font-weight="bold" fill="#2349ac" text-anchor="middle" letter-spacing="0.6">ACME PROCESS</text>
-<text x="828.313679245283" y="1379.953679245283" font-size="9.785377358490566" font-weight="normal" fill="#b91c1c" text-anchor="middle" letter-spacing="0.8">SAMPLE LOGO</text>
 <text x="909.8584905660377" y="1271.4882075471696" font-size="16.308962264150942" font-weight="600" fill="#1c2637" text-anchor="start">ETHANOL-WATER DISTILLATION</text>
 <text x="909.8584905660377" y="1289.9716981132074" font-size="10.872641509433961" font-weight="normal" fill="#606e84" text-anchor="start">Column C-101</text>
 <line x1="898.9858490566038" y1="1298.6698113207547" x2="1410.0" y2="1298.6698113207547" stroke="#cbd5e1" stroke-width="0.8"/>
@@ -284,4 +318,5 @@
 <line x1="1307.7971698113208" y1="1344.3349056603772" x2="1307.7971698113208" y2="1390.0" stroke="#cbd5e1" stroke-width="0.8"/>
 <text x="1316.495283018868" y="1361.7311320754716" font-size="9.785377358490566" font-weight="normal" fill="#606e84" text-anchor="start" letter-spacing="0.4">SHEET</text>
 <text x="1316.495283018868" y="1380.2146226415093" font-size="11.959905660377359" font-weight="600" fill="#1c2637" text-anchor="start">1 / 1</text>
+</g>
 </svg>

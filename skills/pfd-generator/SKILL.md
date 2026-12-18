@@ -88,7 +88,7 @@ If no renderer is available, deliver the SVG and the VSDX (pure Python, always w
 - **SVG**: the editable master (real text, real vectors).
 - **PDF**: vector, fitted to a landscape paper sheet, fonts embedded: `export_pdf(svg, paper="A3")` (A4 to A0, letter, tabloid).
 - **PNG**: image for slides and posts: `export_png(svg, dpi=300, paper="A3")` for print quality, or the default 2x canvas width.
-- **VSDX**: editable Microsoft Visio drawing on the same paper size, every line, outline and label its own shape: `export_vsdx(svg, paper="A3")`. Pure Python, needs no renderer. Gradients become flat colours; an embedded logo image is left out (say so if the user supplied one).
+- **VSDX**: editable Microsoft Visio drawing on the same paper size, every line, outline and label its own shape, with each equipment item, symbol and component grouped so it selects and moves as one unit: `export_vsdx(svg, paper="A3")`. Pure Python, needs no renderer. Gradients become flat colours; an embedded logo image is left out (say so if the user supplied one).
 
 `d.save(path)` writes all four in one call and prints `Files: ...`; from a shell, `python3 scripts/pfd_lib.py sheet.svg --png --pdf --vsdx --paper A3 --dpi 300`. Check that line and present every file it lists. If it prints `MISSING:`, say which format is missing and quote the reason printed above it. The PDF always has a last-resort route (a 300 dpi image PDF via Pillow), so a missing PDF means an error worth reporting.
 
@@ -119,7 +119,7 @@ Include unless the user says otherwise:
 - Legend covering exactly the line types used, and no others
 - Design basis note (duty, flows, residence time, valve position at design) — this is what makes the drawing defensible in a review
 - Revision identifier
-- **Company logo (PFD title block).** `title_block(logo="path/to/logo.png", company="Client name")` embeds the user's own logo (PNG, JPG or SVG) in the logo cell, scaled to fit. If the user has not attached a logo, draw the sheet with the built-in placeholder (fictional "ACME PROCESS — SAMPLE LOGO") and say in the response: *"The title block shows a sample logo. Send me your company logo (PNG or SVG, ideally on a transparent background) and I'll put it in."* Never fetch a real company's logo from the web or redraw one; use only a file the user supplies.
+- **Company logo (PFD title block).** `title_block(logo="path/to/logo.png", company="Client name")` embeds the user's own logo (PNG, JPG or SVG) in the logo cell, scaled to fit. If the user has not attached a logo, leave the logo cell cleanly blank and say in the response: *"The title block logo cell is blank. Send me your company logo (PNG or SVG, ideally on a transparent background) and I'll put it in."* Never fetch a real company's logo from the web or redraw one; use only a file the user supplies.
 
 Also state, in the drawing or the response, what a conceptual P&ID deliberately omits: relief devices, isolation and drain valves, vents, line numbers, insulation and tracing, and equipment sizing. Without that note a reader may assume the scope is complete.
 

@@ -44,7 +44,7 @@ Also included: a TEG gas dehydration unit ([PNG](skills/pfd-generator/examples/t
 
 - An editable SVG. Every label is real text, so you can change it in a browser, PowerPoint, Visio, Inkscape or Illustrator.
 - A vector PDF on A3 (or A4 to A0) and a high-resolution PNG.
-- A Visio drawing (.vsdx) on the same paper size: every line, outline and label is a separate shape you can move and edit.
+- A Visio drawing (.vsdx) on the same paper size: every line, outline and label is a separate editable shape, with each equipment item, symbol and component grouped so it selects and moves as one unit.
 - The Python script that generated the drawing, so Claude can revise it when you ask for a change.
 - The engineering assumptions Claude made, and any design concerns it noticed while drawing.
 
@@ -79,7 +79,7 @@ Claude may ask two or three questions first. It then lays out the sheet, draws i
 
 ## Add your company logo
 
-Every PFD title block has a logo cell. Until you provide one, it shows a fictional **ACME PROCESS · SAMPLE LOGO** placeholder. To use your own, attach your logo to the chat (PNG or SVG, ideally with a transparent background) and say *"put this logo in the title block"*. The logo is embedded inside the SVG, so the file stays self-contained. You must supply the logo yourself; the skill never downloads or recreates a company's logo.
+Every PFD title block has a logo cell. Until you provide one, the cell is left cleanly blank. To use your own, attach your logo to the chat (PNG or SVG, ideally with a transparent background) and say *"put this logo in the title block"*. The logo is embedded inside the SVG, so the file stays self-contained. You must supply the logo yourself; the skill never downloads or recreates a company's logo.
 
 ## How it works
 

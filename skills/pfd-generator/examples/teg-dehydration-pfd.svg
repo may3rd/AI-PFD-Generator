@@ -31,8 +31,11 @@
 </defs>
 <rect width="1800" height="1470" fill="#ffffff"/>
 <rect x="16" y="16" width="1768" height="1438" fill="none" stroke="#404d60" stroke-width="1.8"/>
+<g data-pfd-group="sheet_title" data-pfd-kind="furn">
 <text x="40" y="58" font-size="27.735849056603776" font-weight="bold" fill="#1c2637" text-anchor="start">TEG GAS DEHYDRATION UNIT 200</text>
 <text x="40" y="87.12264150943396" font-size="15.254716981132075" font-weight="normal" fill="#606e84" text-anchor="start">Trayed glycol contactor  |  Flash, filtration and heat recovery  |  Still column on fired reboiler</text>
+</g>
+<g data-pfd-group="vessel_v" data-pfd-kind="eq">
 <path d="M 230,460.0 A 40.0 20.0 0 0 1 310,460.0 L 310,640.0 A 40.0 20.0 0 0 1 230,640.0 Z" fill="url(#g_vessel)" stroke="#404d60" stroke-width="1.5"/>
 <line x1="230" y1="460.0" x2="310" y2="460.0" stroke="#404d60" stroke-width="0.7" stroke-opacity="0.5"/>
 <line x1="230" y1="640.0" x2="310" y2="640.0" stroke="#404d60" stroke-width="0.7" stroke-opacity="0.5"/>
@@ -50,6 +53,8 @@
 <path d="M 295,468.0 L 298,477.0 L 301,468.0" fill="none" stroke="#404d60" stroke-width="0.6"/>
 <path d="M 231,605 L 309,605 L 309,640.0 A 39.0 19.0 0 0 1 231,640.0 Z" fill="#b7d7fe" fill-opacity="0.8"/>
 <line x1="234" y1="605" x2="306" y2="605" stroke="#2349ac" stroke-width="1" stroke-dasharray="5,3"/>
+</g>
+<g data-pfd-group="column" data-pfd-kind="eq">
 <path d="M 400,275.0 A 50.0 25.0 0 0 1 500,275.0 L 500,705.0 A 50.0 25.0 0 0 1 400,705.0 Z" fill="url(#g_column)" stroke="#404d60" stroke-width="1.5"/>
 <line x1="400" y1="275.0" x2="500" y2="275.0" stroke="#404d60" stroke-width="0.7" stroke-opacity="0.5"/>
 <line x1="400" y1="705.0" x2="500" y2="705.0" stroke="#404d60" stroke-width="0.7" stroke-opacity="0.5"/>
@@ -62,6 +67,8 @@
 <line x1="400" y1="590.5" x2="472.0" y2="590.5" stroke="#404d60" stroke-width="0.9"/>
 <line x1="428.0" y1="640.8" x2="500" y2="640.8" stroke="#404d60" stroke-width="0.9"/>
 <line x1="400" y1="691.0" x2="472.0" y2="691.0" stroke="#404d60" stroke-width="0.9"/>
+</g>
+<g data-pfd-group="air_cooler" data-pfd-kind="eq">
 <rect x="580" y="140" width="110" height="26" fill="url(#gh_hx)" stroke="#404d60" stroke-width="1.5"/>
 <line x1="598.3333333333334" y1="143" x2="598.3333333333334" y2="163" stroke="#404d60" stroke-width="0.6" stroke-opacity="0.6"/>
 <line x1="616.6666666666666" y1="143" x2="616.6666666666666" y2="163" stroke="#404d60" stroke-width="0.6" stroke-opacity="0.6"/>
@@ -71,11 +78,15 @@
 <line x1="635.0" y1="166" x2="635.0" y2="180" stroke="#404d60" stroke-width="1.3"/>
 <ellipse cx="621.0" cy="180" rx="14" ry="4" fill="#fff" stroke="#404d60" stroke-width="1.2"/>
 <ellipse cx="649.0" cy="180" rx="14" ry="4" fill="#fff" stroke="#404d60" stroke-width="1.2"/>
+</g>
+<g data-pfd-group="column" data-pfd-kind="eq">
 <path d="M 1080,320.0 A 40.0 20.0 0 0 1 1160,320.0 L 1160,540.0 A 40.0 20.0 0 0 1 1080,540.0 Z" fill="url(#g_column)" stroke="#404d60" stroke-width="1.5"/>
 <line x1="1080" y1="320.0" x2="1160" y2="320.0" stroke="#404d60" stroke-width="0.7" stroke-opacity="0.5"/>
 <line x1="1080" y1="540.0" x2="1160" y2="540.0" stroke="#404d60" stroke-width="0.7" stroke-opacity="0.5"/>
 <rect x="1082" y="334.0" width="76" height="192.0" fill="none" stroke="#404d60" stroke-width="1"/>
 <path d="M 1082,334.0 L 1158,526.0 M 1158,334.0 L 1082,526.0" stroke="#404d60" stroke-width="1"/>
+</g>
+<g data-pfd-group="kettle" data-pfd-kind="eq">
 <clipPath id="kclip1"><path d="M 1014,624.0 L 1062.0,624.0 L 1089.0,610.0 L 1172.25,610.0 A 15.75 35.0 0 0 1 1172.25,680.0 L 1089.0,680.0 L 1062.0,666.0 L 1014,666.0 A 6 21.0 0 0 1 1014,624.0 Z"/></clipPath>
 <path d="M 1014,624.0 L 1062.0,624.0 L 1089.0,610.0 L 1172.25,610.0 A 15.75 35.0 0 0 1 1172.25,680.0 L 1089.0,680.0 L 1062.0,666.0 L 1014,666.0 A 6 21.0 0 0 1 1014,624.0 Z" fill="url(#gh_hx)" stroke="#404d60" stroke-width="1.5"/>
 <rect x="1062.0" y="636.25" width="180" height="70" fill="#b7d7fe" fill-opacity="0.8" clip-path="url(#kclip1)"/>
@@ -84,30 +95,43 @@
 <line x1="1018" y1="654.45" x2="1137.6" y2="654.45" stroke="#404d60" stroke-width="1"/>
 <path d="M 1137.6,635.55 A 9.450000000000001 9.450000000000001 0 0 1 1137.6,654.45" fill="none" stroke="#404d60" stroke-width="1"/>
 <path d="M 1014,624.0 L 1062.0,624.0 L 1089.0,610.0 L 1172.25,610.0 A 15.75 35.0 0 0 1 1172.25,680.0 L 1089.0,680.0 L 1062.0,666.0 L 1014,666.0 A 6 21.0 0 0 1 1014,624.0 Z" fill="none" stroke="#404d60" stroke-width="1.5"/>
+</g>
+<g data-pfd-group="drum_h" data-pfd-kind="eq">
 <path d="M 1060.0,800 L 1170.0,800 A 20.0 40.0 0 0 1 1170.0,880 L 1060.0,880 A 20.0 40.0 0 0 1 1060.0,800 Z" fill="url(#gh_vessel)" stroke="#404d60" stroke-width="1.5"/>
 <clipPath id="drumclip2"><path d="M 1060.0,800 L 1170.0,800 A 20.0 40.0 0 0 1 1170.0,880 L 1060.0,880 A 20.0 40.0 0 0 1 1060.0,800 Z"/></clipPath>
 <rect x="1040" y="840" width="150" height="40" fill="#b7d7fe" fill-opacity="0.8" clip-path="url(#drumclip2)"/>
 <line x1="1043" y1="840" x2="1187" y2="840" stroke="#2349ac" stroke-width="1" stroke-dasharray="5,3" clip-path="url(#drumclip2)"/>
 <path d="M 1060.0,800 L 1170.0,800 A 20.0 40.0 0 0 1 1170.0,880 L 1060.0,880 A 20.0 40.0 0 0 1 1060.0,800 Z" fill="none" stroke="#404d60" stroke-width="1.5"/>
+</g>
+<g data-pfd-group="drum_h" data-pfd-kind="eq">
 <path d="M 1462.0,300 L 1572.0,300 A 20.0 40.0 0 0 1 1572.0,380 L 1462.0,380 A 20.0 40.0 0 0 1 1462.0,300 Z" fill="url(#gh_vessel)" stroke="#404d60" stroke-width="1.5"/>
 <clipPath id="drumclip3"><path d="M 1462.0,300 L 1572.0,300 A 20.0 40.0 0 0 1 1572.0,380 L 1462.0,380 A 20.0 40.0 0 0 1 1462.0,300 Z"/></clipPath>
 <rect x="1442" y="345" width="150" height="35" fill="#b7d7fe" fill-opacity="0.8" clip-path="url(#drumclip3)"/>
 <line x1="1445" y1="345" x2="1589" y2="345" stroke="#2349ac" stroke-width="1" stroke-dasharray="5,3" clip-path="url(#drumclip3)"/>
 <path d="M 1462.0,300 L 1572.0,300 A 20.0 40.0 0 0 1 1572.0,380 L 1462.0,380 A 20.0 40.0 0 0 1 1462.0,300 Z" fill="none" stroke="#404d60" stroke-width="1.5"/>
+</g>
+<g data-pfd-group="filter" data-pfd-kind="eq">
 <rect x="1490" y="450" width="54" height="54" fill="url(#g_solid)" stroke="#404d60" stroke-width="1.5"/>
 <line x1="1490" y1="504" x2="1544" y2="450" stroke="#404d60" stroke-width="1.2" stroke-dasharray="6,4"/>
+</g>
+<g data-pfd-group="filter" data-pfd-kind="eq">
 <rect x="1490" y="560" width="54" height="54" fill="url(#g_solid)" stroke="#404d60" stroke-width="1.5"/>
 <line x1="1490" y1="614" x2="1544" y2="560" stroke="#404d60" stroke-width="1.2" stroke-dasharray="6,4"/>
+</g>
+<g data-pfd-group="shell_tube" data-pfd-kind="eq">
 <rect x="1305.3" y="690" width="159.4" height="46" fill="url(#gh_hx)" stroke="#404d60" stroke-width="1.5" />
 <path d="M 1305.3,690 A 25.3 23.0 0 0 0 1305.3,736 Z" fill="url(#gh_hx)" stroke="#404d60" stroke-width="1.5"/>
 <path d="M 1464.7,690 A 25.3 23.0 0 0 1 1464.7,736 Z" fill="url(#gh_hx)" stroke="#404d60" stroke-width="1.5"/>
 <line x1="1305.3" y1="703.8" x2="1464.7" y2="703.8" stroke="#404d60" stroke-width="0.8" stroke-opacity="0.6"/>
 <line x1="1305.3" y1="713.0" x2="1464.7" y2="713.0" stroke="#404d60" stroke-width="0.8" stroke-opacity="0.6"/>
 <line x1="1305.3" y1="722.2" x2="1464.7" y2="722.2" stroke="#404d60" stroke-width="0.8" stroke-opacity="0.6"/>
+</g>
+<g data-pfd-group="pump" data-pfd-kind="eq">
 <path d="M 1594.7,882.95 L 1625.3,882.95 L 1619.35,870.2 L 1600.65,870.2 Z" fill="#9ba4b0"/>
 <rect x="1618" y="834" width="9" height="20.9" fill="url(#g_rot)" stroke="#404d60" stroke-width="1.5"/>
 <circle cx="1610" cy="860" r="17" fill="url(#gr_rot)" stroke="#404d60" stroke-width="1.5"/>
 <circle cx="1610" cy="860" r="4.760000000000001" fill="none" stroke="#404d60" stroke-width="1.1"/>
+</g>
 <defs><marker id="a10786512" viewBox="0 0 10 10" refX="3" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0,0.6 L 10,5 L 0,9.4 L 3,5 Z" fill="#107865" stroke="#107865" stroke-width="0.4" stroke-linejoin="round"/></marker></defs>
 <path d="M 40.00,510.00 L 221.60,510.00" fill="none" stroke="#107865" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a10786512)"/>
 <text x="44" y="462.622641509434" font-size="15.254716981132075" font-weight="600" fill="#1c2637" text-anchor="start">Wet gas</text>
@@ -144,56 +168,94 @@
 <path d="M 1440.79,736.00 L 1440.79,852.00 Q 1440.79,860.00 1448.79,860.00 L 1584.60,860.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a2349ac12)"/>
 <path d="M 1622.50,834.00 L 1622.50,161.00 Q 1622.50,153.00 1614.50,153.00 L 698.40,153.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a2349ac12)"/>
 <path d="M 580.00,153.00 L 548.00,153.00 Q 540.00,153.00 540.00,161.00 L 540.00,292.00 Q 540.00,300.00 532.00,300.00 L 508.40,300.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a2349ac12)"/>
+<g data-pfd-group="stack" data-pfd-kind="eq">
 <rect x="1022.0" y="520.0" width="16" height="104.0" fill="url(#g_fired)" stroke="#404d60" stroke-width="1.5"/>
 <rect x="1019.0" y="520.0" width="22" height="5" fill="#404d60"/>
+</g>
 <defs><marker id="a606e849" viewBox="0 0 10 10" refX="3" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0,0.6 L 10,5 L 0,9.4 L 3,5 Z" fill="#606e84" stroke="#606e84" stroke-width="0.4" stroke-linejoin="round"/></marker></defs>
 <path d="M 1030.00,520.00 L 1030.00,466.30" fill="none" stroke="#606e84" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="6,4" marker-end="url(#a606e849)"/>
 <text x="1030" y="429.54716981132077" font-size="15.254716981132075" font-weight="600" fill="#606e84" text-anchor="middle">Flue gas</text>
 <text x="1030" y="448.9622641509434" font-size="13.174528301886793" font-weight="normal" fill="#606e84" text-anchor="middle">to atmosphere</text>
 <path d="M 958.00,715.00 L 958.00,645.00" fill="none" stroke="#606e84" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="6,4"/>
 <text x="958" y="729.0" font-size="13.867924528301888" font-weight="bold" fill="#606e84" text-anchor="middle" font-style="italic">fg</text>
+<g data-pfd-group="connector" data-pfd-kind="eq">
 <path d="M 948.0,575.0 L 948.0,605.0 L 958.0,615.0 L 968.0,605.0 L 968.0,575.0 Z" fill="#ffffff" stroke="#2a8a3e" stroke-width="1.3" stroke-linejoin="round"/>
 <text x="958" y="593.5" font-size="9.5" font-weight="bold" fill="#2a8a3e" text-anchor="middle">A</text>
+</g>
 <path d="M 958.00,615.00 L 958.00,645.00" fill="none" stroke="#2a8a3e" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M 1554.50,300.00 L 1554.50,240.00" fill="none" stroke="#2a8a3e" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt"/>
+<g data-pfd-group="connector" data-pfd-kind="eq">
 <path d="M 1544.5,240.0 L 1544.5,210.0 L 1554.5,200.0 L 1564.5,210.0 L 1564.5,240.0 Z" fill="#ffffff" stroke="#2a8a3e" stroke-width="1.3" stroke-linejoin="round"/>
 <text x="1554.5" y="228.5" font-size="9.5" font-weight="bold" fill="#2a8a3e" text-anchor="middle">A</text>
+</g>
 <text x="1538.5" y="218" font-size="12.481132075471699" font-weight="normal" fill="#2a8a3e" text-anchor="end">flash gas to burner</text>
 <text x="952" y="545.0" font-size="12.481132075471699" font-weight="normal" fill="#2a8a3e" text-anchor="start">flash gas</text>
 <circle cx="958" cy="645.0" r="3" fill="#606e84"/>
 <path d="M 958.00,645.00 L 1001.70,645.00" fill="none" stroke="#606e84" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="6,4" marker-end="url(#a606e849)"/>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 135.0,494.74528301886795 L 150.25471698113208,510.0 L 135.0,525.2547169811321 L 119.74528301886792,510.0 Z" fill="#ffffff" stroke="#107865" stroke-width="1.3"/>
 <text x="135.0" y="514.5764150943396" font-size="13.174528301886793" font-weight="bold" fill="#107865" text-anchor="middle">1</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 270.0,694.7452830188679 L 285.25471698113205,710.0 L 270.0,725.2547169811321 L 254.74528301886792,710.0 Z" fill="#ffffff" stroke="#2349ac" stroke-width="1.3"/>
 <text x="270.0" y="714.5764150943396" font-size="13.174528301886793" font-weight="bold" fill="#2349ac" text-anchor="middle">2</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 354.0,536.7452830188679 L 369.25471698113205,552.0 L 354.0,567.2547169811321 L 338.74528301886795,552.0 Z" fill="#ffffff" stroke="#2a8a3e" stroke-width="1.3"/>
 <text x="354.0" y="556.5764150943396" font-size="13.174528301886793" font-weight="bold" fill="#2a8a3e" text-anchor="middle">3</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 450.0,179.74528301886792 L 465.25471698113205,195.0 L 450.0,210.25471698113208 L 434.74528301886795,195.0 Z" fill="#ffffff" stroke="#107865" stroke-width="1.3"/>
 <text x="450.0" y="199.5764150943396" font-size="13.174528301886793" font-weight="bold" fill="#107865" text-anchor="middle">4</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 575.0,804.7452830188679 L 590.2547169811321,820.0 L 575.0,835.2547169811321 L 559.7452830188679,820.0 Z" fill="#ffffff" stroke="#2349ac" stroke-width="1.3"/>
 <text x="575.0" y="824.5764150943396" font-size="13.174528301886793" font-weight="bold" fill="#2349ac" text-anchor="middle">5</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 850.0,564.7452830188679 L 865.2547169811321,580.0 L 850.0,595.2547169811321 L 834.7452830188679,580.0 Z" fill="#ffffff" stroke="#2349ac" stroke-width="1.3"/>
 <text x="850.0" y="584.5764150943396" font-size="13.174528301886793" font-weight="bold" fill="#2349ac" text-anchor="middle">6</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 1554.5,254.74528301886792 L 1569.754716981132,270.0 L 1554.5,285.25471698113205 L 1539.245283018868,270.0 Z" fill="#ffffff" stroke="#2a8a3e" stroke-width="1.3"/>
 <text x="1554.5" y="274.5764150943396" font-size="13.174528301886793" font-weight="bold" fill="#2a8a3e" text-anchor="middle">7</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 1517.0,399.74528301886795 L 1532.254716981132,415.0 L 1517.0,430.25471698113205 L 1501.745283018868,415.0 Z" fill="#ffffff" stroke="#2349ac" stroke-width="1.3"/>
 <text x="1517.0" y="419.5764150943396" font-size="13.174528301886793" font-weight="bold" fill="#2349ac" text-anchor="middle">8</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 1517.0,648.2452830188679 L 1532.254716981132,663.5 L 1517.0,678.7547169811321 L 1501.745283018868,663.5 Z" fill="#ffffff" stroke="#2349ac" stroke-width="1.3"/>
 <text x="1517.0" y="668.0764150943396" font-size="13.174528301886793" font-weight="bold" fill="#2349ac" text-anchor="middle">9</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 1234.0,581.2452830188679 L 1249.254716981132,596.5 L 1234.0,611.7547169811321 L 1218.745283018868,596.5 Z" fill="#ffffff" stroke="#2349ac" stroke-width="1.3"/>
 <text x="1234.0" y="601.0764150943396" font-size="13.174528301886793" font-weight="bold" fill="#2349ac" text-anchor="middle">10</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 1120.0,234.74528301886792 L 1135.254716981132,250.0 L 1120.0,265.25471698113205 L 1104.745283018868,250.0 Z" fill="#ffffff" stroke="#2a8a3e" stroke-width="1.3"/>
 <text x="1120.0" y="254.5764150943396" font-size="13.174528301886793" font-weight="bold" fill="#2a8a3e" text-anchor="middle">11</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 1161.0,724.7452830188679 L 1176.254716981132,740.0 L 1161.0,755.2547169811321 L 1145.745283018868,740.0 Z" fill="#ffffff" stroke="#2349ac" stroke-width="1.3"/>
 <text x="1161.0" y="744.5764150943396" font-size="13.174528301886793" font-weight="bold" fill="#2349ac" text-anchor="middle">12</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 1259.6,824.7452830188679 L 1274.854716981132,840.0 L 1259.6,855.2547169811321 L 1244.3452830188678,840.0 Z" fill="#ffffff" stroke="#2349ac" stroke-width="1.3"/>
 <text x="1259.6" y="844.5764150943396" font-size="13.174528301886793" font-weight="bold" fill="#2349ac" text-anchor="middle">13</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 1516.9,844.7452830188679 L 1532.1547169811322,860.0 L 1516.9,875.2547169811321 L 1501.645283018868,860.0 Z" fill="#ffffff" stroke="#2349ac" stroke-width="1.3"/>
 <text x="1516.9" y="864.5764150943396" font-size="13.174528301886793" font-weight="bold" fill="#2349ac" text-anchor="middle">14</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 1249.5,137.74528301886792 L 1264.754716981132,153.0 L 1249.5,168.25471698113208 L 1234.245283018868,153.0 Z" fill="#ffffff" stroke="#2349ac" stroke-width="1.3"/>
 <text x="1249.5" y="157.5764150943396" font-size="13.174528301886793" font-weight="bold" fill="#2349ac" text-anchor="middle">15</text>
+</g>
+<g data-pfd-group="flag" data-pfd-kind="component">
 <path d="M 540.0,211.24528301886792 L 555.2547169811321,226.5 L 540.0,241.75471698113208 L 524.7452830188679,226.5 Z" fill="#ffffff" stroke="#2349ac" stroke-width="1.3"/>
 <text x="540.0" y="231.0764150943396" font-size="13.174528301886793" font-weight="bold" fill="#2349ac" text-anchor="middle">16</text>
+</g>
 <text x="220.0" y="544.4528301886793" font-size="15.94811320754717" font-weight="600" fill="#1c2637" text-anchor="end">V-201</text>
 <text x="220.0" y="563.867924528302" font-size="13.174528301886793" font-weight="normal" fill="#606e84" text-anchor="end">Inlet scrubber</text>
 <text x="510.0" y="474.7452830188679" font-size="15.94811320754717" font-weight="600" fill="#1c2637" text-anchor="start">T-201</text>
@@ -221,6 +283,7 @@
 <text x="1115.0" y="924.377358490566" font-size="13.174528301886793" font-weight="normal" fill="#606e84" text-anchor="middle">Surge drum</text>
 <text x="1610.0" y="907.9122641509434" font-size="15.94811320754717" font-weight="600" fill="#1c2637" text-anchor="middle">P-201</text>
 <text x="1610.0" y="927.3273584905661" font-size="13.174528301886793" font-weight="normal" fill="#606e84" text-anchor="middle">Glycol pump</text>
+<g data-pfd-group="stream_table" data-pfd-kind="furn">
 <text x="42" y="996.5418867924529" font-size="13.127358490566039" font-weight="600" fill="#1c2637" text-anchor="start">Stream</text>
 <text x="255.60436320754718" y="996.5418867924529" font-size="13.127358490566039" font-weight="bold" fill="#107865" text-anchor="middle">1</text>
 <text x="352.6621462264151" y="996.5418867924529" font-size="13.127358490566039" font-weight="bold" fill="#107865" text-anchor="middle">2</text>
@@ -366,11 +429,15 @@
 <line x1="40" y1="978.6886792452831" x2="1760" y2="978.6886792452831" stroke="#1c2637" stroke-width="1.2"/>
 <line x1="40" y1="1004.9433962264152" x2="1760" y2="1004.9433962264152" stroke="#1c2637" stroke-width="0.8"/>
 <line x1="40" y1="1188.7264150943397" x2="1760" y2="1188.7264150943397" stroke="#1c2637" stroke-width="1.2"/>
+</g>
+<g data-pfd-group="notes" data-pfd-kind="furn">
 <text x="40" y="1238.6509433962265" font-size="12.53066037735849" font-weight="bold" fill="#1c2637" text-anchor="start" letter-spacing="0.3">DESIGN BASIS &amp; NOTES</text>
 <text x="40.0" y="1257.745283018868" font-size="11.337264150943396" font-weight="normal" fill="#606e84" text-anchor="start">1. Wet gas 5 MMSCMD (MW 18.5) at 70 bar, 30 °C, water-saturated (0.62 g/Sm³); dry gas 65 mg/Sm³. Water removed 116 kg/h. Sm³ = standard m³ at 15 °C, 1.01325 bar.</text>
 <text x="40.0" y="1273.8561320754718" font-size="11.337264150943396" font-weight="normal" fill="#606e84" text-anchor="start">2. Lean TEG 99.0 wt%, 25 L per kg water removed (3,238 kg/h). Reboiler duty from the 2000 Btu/gal TEG rule of thumb.</text>
 <text x="40.0" y="1289.9669811320755" font-size="11.337264150943396" font-weight="normal" fill="#606e84" text-anchor="start">3. Illustrative mass balance (closes around every unit); TEG losses and stripping gas neglected. Not a simulation.</text>
 <text x="40.0" y="1306.0778301886794" font-size="11.337264150943396" font-weight="normal" fill="#606e84" text-anchor="start">4. Conceptual PFD: relief, isolation and drain valves, instrumentation and spare pump (A/B) are not shown.</text>
+</g>
+<g data-pfd-group="legend" data-pfd-kind="furn">
 <line x1="40" y1="1420.0" x2="64" y2="1420.0" stroke="#2349ac" stroke-width="2.0" marker-end="url(#a2349ac12)"/>
 <text x="78" y="1424.2962264150945" font-size="12.53066037735849" font-weight="normal" fill="#606e84" text-anchor="start">Process</text>
 <line x1="157.27134433962266" y1="1420.0" x2="181.27134433962266" y2="1420.0" stroke="#2a8a3e" stroke-width="2.0" marker-end="url(#a2a8a3e12)"/>
@@ -382,6 +449,8 @@
 <path d="M 674.7063679245284,1409.2594339622642 L 685.4469339622643,1420.0 L 674.7063679245284,1430.7405660377358 L 663.9658018867925,1420.0 Z" fill="#fff" stroke="#2349ac" stroke-width="1.1"/>
 <text x="674.7063679245284" y="1423.93820754717" font-size="10.74056603773585" font-weight="bold" fill="#1c2637" text-anchor="middle">n</text>
 <text x="698.7063679245284" y="1424.2962264150945" font-size="12.53066037735849" font-weight="normal" fill="#606e84" text-anchor="start">Stream no.</text>
+</g>
+<g data-pfd-group="title_block" data-pfd-kind="furn">
 <rect x="1101.9811320754716" y="1241.3679245283017" width="658.0188679245284" height="43.86792452830189" fill="#ffffff" stroke="#1c2637" stroke-width="1"/>
 <line x1="1101.9811320754716" y1="1263.3018867924527" x2="1760.0" y2="1263.3018867924527" stroke="#cbd5e1" stroke-width="0.8"/>
 <text x="1108.561320754717" y="1278.1073113207547" font-size="10.966981132075473" font-weight="normal" fill="#1c2637" text-anchor="start">A</text>
@@ -405,11 +474,6 @@
 <text x="1655.813679245283" y="1224.9174528301885" font-size="11.515330188679247" font-weight="600" fill="#b91c1c" text-anchor="middle" letter-spacing="0.5">NOT FOR CONSTRUCTION</text>
 <rect x="1101.9811320754716" y="1285.2358490566037" width="658.0188679245284" height="144.76415094339623" fill="#ffffff" stroke="#1c2637" stroke-width="1"/>
 <line x1="1244.5518867924527" y1="1285.2358490566037" x2="1244.5518867924527" y2="1430.0" stroke="#cbd5e1" stroke-width="0.8"/>
-<circle cx="1173.2665094339623" cy="1343.1415094339623" r="34.74339622641509" fill="#107865"/>
-<rect x="1163.538358490566" y="1321.600603773585" width="19.456301886792453" height="43.08181132075472" rx="9.728150943396226" fill="#ffffff"/>
-<path d="M 1144.7769245283018,1347.3107169811321 L 1192.3753773584906,1347.3107169811321 L 1192.3753773584906,1354.9542641509433 L 1203.1458301886792,1343.1415094339623 L 1192.3753773584906,1331.3287547169812 L 1192.3753773584906,1338.9723018867924 L 1144.7769245283018,1338.9723018867924 Z" fill="#ffd166"/>
-<text x="1173.2665094339623" y="1401.0471698113206" font-size="9.870283018867926" font-weight="bold" fill="#2349ac" text-anchor="middle" letter-spacing="0.6">ACME PROCESS</text>
-<text x="1173.2665094339623" y="1419.8665094339622" font-size="9.870283018867926" font-weight="normal" fill="#b91c1c" text-anchor="middle" letter-spacing="0.8">SAMPLE LOGO</text>
 <text x="1255.5188679245282" y="1310.4599056603772" font-size="16.45047169811321" font-weight="600" fill="#1c2637" text-anchor="start">TEG GAS DEHYDRATION UNIT 200</text>
 <text x="1255.5188679245282" y="1329.1037735849056" font-size="10.966981132075473" font-weight="normal" fill="#606e84" text-anchor="start">Glycol contactor and regeneration</text>
 <line x1="1244.5518867924527" y1="1337.877358490566" x2="1760.0" y2="1337.877358490566" stroke="#cbd5e1" stroke-width="0.8"/>
@@ -433,4 +497,5 @@
 <line x1="1656.9103773584907" y1="1383.9386792452829" x2="1656.9103773584907" y2="1430.0" stroke="#cbd5e1" stroke-width="0.8"/>
 <text x="1665.683962264151" y="1401.4858490566037" font-size="9.870283018867926" font-weight="normal" fill="#606e84" text-anchor="start" letter-spacing="0.4">SHEET</text>
 <text x="1665.683962264151" y="1420.1297169811319" font-size="12.06367924528302" font-weight="600" fill="#1c2637" text-anchor="start">1 / 1</text>
+</g>
 </svg>
